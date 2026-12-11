@@ -1,8 +1,8 @@
 {
-  "head": "ca6d642",
+  "head": "e362013",
   "entries": [
     {
-      "hash": "ca6d642",
+      "hash": "e362013",
       "date": "2026-12-11",
       "subject": "レビューのチーム選択に法務チームを追加する"
     },
@@ -545,6 +545,11 @@
       "hash": "52b0a92",
       "date": "2026-08-08",
       "subject": "Scaffold Next.js app with shadcn and review/rotation entry stubs."
+    },
+    {
+      "hash": "b6e30f0",
+      "date": "2026-12-11",
+      "subject": "改修履歴の head を法務チーム追加に揃える"
     },
     {
       "hash": "15d39de",
