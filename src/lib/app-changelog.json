@@ -1,6 +1,16 @@
 {
-  "head": "c4256a9",
+  "head": "ca6d642",
   "entries": [
+    {
+      "hash": "ca6d642",
+      "date": "2026-12-11",
+      "subject": "レビューのチーム選択に法務チームを追加する"
+    },
+    {
+      "hash": "5023084",
+      "date": "2026-11-24",
+      "subject": "改修履歴の head を所感お手本微調整に揃える"
+    },
     {
       "hash": "c4256a9",
       "date": "2026-11-24",
@@ -225,16 +235,6 @@
       "hash": "4ec5239",
       "date": "2026-08-22",
       "subject": "Improve same-theme quotes and strip leader preambles."
-    },
-    {
-      "hash": "6fa1479",
-      "date": "2026-11-24",
-      "subject": "チーム選択後も日本語ラベルを表示する"
-    },
-    {
-      "hash": "d9c6af7",
-      "date": "2026-11-24",
-      "subject": "改修履歴の head をチーム選択コミットに揃える"
     },
     {
       "hash": "2d3f087",
@@ -545,6 +545,31 @@
       "hash": "52b0a92",
       "date": "2026-08-08",
       "subject": "Scaffold Next.js app with shadcn and review/rotation entry stubs."
+    },
+    {
+      "hash": "15d39de",
+      "date": "2026-12-11",
+      "subject": "レビューのチーム選択に法務チームを追加する"
+    },
+    {
+      "hash": "e4998fd",
+      "date": "2026-12-11",
+      "subject": "レビューのチーム選択に法務チームを追加する"
+    },
+    {
+      "hash": "ca387ac",
+      "date": "2026-12-11",
+      "subject": "レビューのチーム選択に法務チームを追加する"
+    },
+    {
+      "hash": "6fa1479",
+      "date": "2026-11-24",
+      "subject": "チーム選択後も日本語ラベルを表示する"
+    },
+    {
+      "hash": "d9c6af7",
+      "date": "2026-11-24",
+      "subject": "改修履歴の head をチーム選択コミットに揃える"
     }
   ]
 }
