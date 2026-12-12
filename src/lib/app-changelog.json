@@ -1,6 +1,11 @@
 {
-  "head": "e362013",
+  "head": "7362866",
   "entries": [
+    {
+      "hash": "7606db1",
+      "date": "2026-12-11",
+      "subject": "改修履歴の head を法務チーム追加に揃える"
+    },
     {
       "hash": "e362013",
       "date": "2026-12-11",
@@ -317,6 +322,16 @@
       "subject": "Align history preview with posted text, and route leader notes through the summary's chosen model."
     },
     {
+      "hash": "1608d88",
+      "date": "2026-08-16",
+      "subject": "Clear the history search hint when filters change."
+    },
+    {
+      "hash": "69419ea",
+      "date": "2026-08-16",
+      "subject": "Show creed practice examples in history, and fill review from rotation."
+    },
+    {
       "hash": "669519e",
       "date": "2026-08-15",
       "subject": "Keep spiral icon comparison assets for the home icon choice."
@@ -535,6 +550,16 @@
       "hash": "dc63dbf",
       "date": "2026-08-08",
       "subject": "Ship theme-first rotation rules for real cycle generation."
+    },
+    {
+      "hash": "f028bde",
+      "date": "2026-08-08",
+      "subject": "Add WowTalk reflection instruction to rotation notebook copy."
+    },
+    {
+      "hash": "70471a5",
+      "date": "2026-08-08",
+      "subject": "Map Value枝 catalog to corporate Value branches with short labels."
     },
     {
       "hash": "c189674",
