@@ -1,5 +1,26 @@
+import { businessDaysBetween, type BusinessDayOptions } from "./business-days";
 import type { Member, MemberId, RotationCycle, RotationDay, ValueItem } from "./types";
 import { themeCodeFromLabel } from "./format-notebook";
+
+/** Fill 前回間隔 from earlier assignments. First appearance stays blank. */
+export function withGapsFromEarlierDays(
+  days: RotationDay[],
+  earlierDays: RotationDay[],
+  options: BusinessDayOptions = {},
+): RotationDay[] {
+  const last = new Map<MemberId, string>();
+  for (const day of earlierDays) last.set(day.memberId, day.date);
+  return days.map((day) => {
+    const prev = last.get(day.memberId);
+    last.set(day.memberId, day.date);
+    return {
+      ...day,
+      gapFromPreviousBusinessDays: prev
+        ? businessDaysBetween(prev, day.date, options)
+        : undefined,
+    };
+  });
+}
 
 /** At least one prior cycle with days — required before generating. */
 export function hasPreviousRotation(historyCycles: RotationCycle[]): boolean {

@@ -21,6 +21,7 @@ export const POC_MEMBERS: Member[] = [
   { id: "m-matsumoto", displayName: "松本さん", active: true },
   { id: "m-kobayashi-taku", displayName: "小林(拓巳)さん", active: true },
   { id: "m-tagawa", displayName: "田川さん", active: true },
+  { id: "m-oba", displayName: "大場さん", active: true },
   { id: "m-tsunezuka", displayName: "常塚（新ローテ）", active: true },
 ];
 
@@ -199,7 +200,7 @@ const PROD_CYCLE_2026_09_30 = [
 ] as const;
 
 /**
- * 本番・現ローテ（2026-10-29〜11-27）。トシオ実績。
+ * 本番ローテ（2026-10-29〜11-27）。トシオ実績。
  * 20日・人の一巡。テーマは 6-① からカタログ順（前サイクル最終 5-③ の次）。
  * 最終は常塚 6-①。11/7 時点では 11/6 まで実績どおり。11/9 以降は設定済みの予定。
  * 10/29 の有田 6-① は 10/01 に続く2度目。9月表が履歴から落ちた状態で組んだため。
@@ -227,6 +228,35 @@ const PROD_CYCLE_2026_10_29 = [
   { date: "2026-11-27", memberId: "m-tsunezuka", valueItemId: "v6-1" },
 ] as const;
 
+/**
+ * 本番・現ローテ（2026-11-30〜12-28）。トシオ実績。
+ * 21日。テーマは 6-② からカタログ順（前サイクル最終 6-① の次）。人は一巡。
+ * 大場さんは初回（12/25・6-②）。最終は常塚 6-③。
+ */
+const PROD_CYCLE_2026_11_30 = [
+  { date: "2026-11-30", memberId: "m-sakurai", valueItemId: "v6-2" },
+  { date: "2026-12-01", memberId: "m-susuga", valueItemId: "v6-3" },
+  { date: "2026-12-02", memberId: "m-takeya", valueItemId: "v6-4" },
+  { date: "2026-12-03", memberId: "m-kobayashi-megumi", valueItemId: "v1-1" },
+  { date: "2026-12-04", memberId: "m-arita", valueItemId: "v1-2" },
+  { date: "2026-12-07", memberId: "m-makishima", valueItemId: "v1-3" },
+  { date: "2026-12-08", memberId: "m-chigira", valueItemId: "v1-4" },
+  { date: "2026-12-09", memberId: "m-kobayashi-taku", valueItemId: "v2-1" },
+  { date: "2026-12-10", memberId: "m-shinohara", valueItemId: "v2-2" },
+  { date: "2026-12-11", memberId: "m-tamada", valueItemId: "v3-1" },
+  { date: "2026-12-14", memberId: "m-kato", valueItemId: "v3-2" },
+  { date: "2026-12-15", memberId: "m-tateishi", valueItemId: "v3-3" },
+  { date: "2026-12-16", memberId: "m-nakajo", valueItemId: "v4-1" },
+  { date: "2026-12-17", memberId: "m-amakawa", valueItemId: "v4-2" },
+  { date: "2026-12-18", memberId: "m-sakuma", valueItemId: "v4-3" },
+  { date: "2026-12-21", memberId: "m-tanaka", valueItemId: "v5-1" },
+  { date: "2026-12-22", memberId: "m-furutaka", valueItemId: "v5-2" },
+  { date: "2026-12-23", memberId: "m-matsumoto", valueItemId: "v5-3" },
+  { date: "2026-12-24", memberId: "m-tagawa", valueItemId: "v6-1" },
+  { date: "2026-12-25", memberId: "m-oba", valueItemId: "v6-2" },
+  { date: "2026-12-28", memberId: "m-tsunezuka", valueItemId: "v6-3" },
+] as const;
+
 function cycleDaysFrom(
   schedule: readonly {
     date: string;
@@ -243,7 +273,7 @@ function cycleDaysFrom(
 
 /**
  * Prior cycles for fair-assign. Older first.
- * 7/29、8/28、9/30 の実績の次に、本番・現ローテ（10/29〜11/27）を置く。
+ * 7/29、8/28、9/30、10/29 の実績の次に、本番・現ローテ（11/30〜12/28）を置く。
  * 正本に無い生成結果は実績にしない。現ローテ最終日よりあとの保存は読み込みで残す。
  */
 export const POC_HISTORY_CYCLES: RotationCycle[] = [
@@ -264,8 +294,13 @@ export const POC_HISTORY_CYCLES: RotationCycle[] = [
   },
   {
     id: "cycle-prod-2026-10-29",
-    label: "本番・現ローテ",
+    label: "本番ローテ 2026-10-29〜11-27",
     days: cycleDaysFrom(PROD_CYCLE_2026_10_29),
+  },
+  {
+    id: "cycle-prod-2026-11-30",
+    label: "本番・現ローテ",
+    days: cycleDaysFrom(PROD_CYCLE_2026_11_30),
   },
 ];
 

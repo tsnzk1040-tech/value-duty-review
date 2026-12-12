@@ -1,8 +1,23 @@
 import { mergeCanonicalHistory } from "@/lib/rotation/previous-cycle";
+import type { Member } from "@/lib/rotation/types";
 import { createDefaultSettings } from "./defaults";
 import { withSyncedThemeSlots } from "./sync-theme-slots";
 import type { AppSettings } from "./types";
 import { SETTINGS_STORAGE_KEY, SETTINGS_VERSION } from "./types";
+
+/** Keep a device's member order, and append people added to the seed later. */
+function mergeCanonicalMembers(
+  stored: Member[] | undefined,
+  canonical: Member[],
+): Member[] {
+  if (!Array.isArray(stored) || stored.length === 0) {
+    return structuredClone(canonical);
+  }
+  const known = new Set(stored.map((member) => member.id));
+  const missing = canonical.filter((member) => !known.has(member.id));
+  if (missing.length === 0) return stored;
+  return [...stored, ...missing.map((member) => ({ ...member }))];
+}
 
 function isBrowser(): boolean {
   return typeof window !== "undefined";
@@ -24,6 +39,10 @@ export function hydrateSettings(
     ...defaults,
     ...parsed,
     version: SETTINGS_VERSION,
+    members: mergeCanonicalMembers(
+      Array.isArray(parsed.members) ? parsed.members : undefined,
+      defaults.members,
+    ),
     creed: {
       ...defaults.creed,
       ...(parsed.creed ?? {}),

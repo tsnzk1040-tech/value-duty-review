@@ -32,6 +32,7 @@ import {
   hasPreviousRotation,
   historyCycleKeepCount,
   latestPreviousCycle,
+  withGapsFromEarlierDays,
 } from "@/lib/rotation/previous-cycle";
 import type { RotationDay } from "@/lib/rotation/types";
 
@@ -60,12 +61,15 @@ export function RotationWorkbench() {
 
   const previousNotebookText = useMemo(() => {
     if (!previous) return "";
+    const earlier = settings.rotation.historyCycles
+      .filter((cycle) => cycle.id !== previous.id)
+      .flatMap((cycle) => cycle.days);
     return formatNotebookCopy(
-      previous.days,
+      withGapsFromEarlierDays(previous.days, earlier, settings.calendar),
       settings.members,
       settings.valueItems,
     );
-  }, [previous, settings.members, settings.valueItems]);
+  }, [previous, settings.calendar, settings.members, settings.rotation.historyCycles, settings.valueItems]);
 
   useEffect(() => {
     if (!ready) return;
@@ -202,7 +206,7 @@ export function RotationWorkbench() {
         <p className="text-xs text-muted-foreground">
           毎日回す前提: 開始日・開始テーマは自動（違うときだけ手動）。前回ローテ必須。枠＝人数。最終は常塚。
           人を一巡（同一人物の2回なし）。未経験の行動指針・違う Value 帯は残り人数の中で優先。前回となりは隣の日に載せない（シャッフルは同点のときだけ）。
-          既定の現状は本番・現ローテ（2026-10-29〜11-27）。履歴は 7/29〜8/27、8/28〜9/29、9/30〜10/28 も残す。現ローテの最終日よりあとにノート用コピーした分は残る。バージョン上げでも履歴は残す。
+          既定の現状は本番・現ローテ（2026-11-30〜12-28）。履歴は 7/29〜8/27、8/28〜9/29、9/30〜10/28、10/29〜11/27 も残す。現ローテの最終日よりあとにノート用コピーした分は残る。バージョン上げでも履歴は残す。
           メンバー{settings.members.filter((m) => m.active).length}・行動指針
           {settings.valueItems.length}・間隔
           {settings.rotation.cooldownBusinessDays}〜
