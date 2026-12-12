@@ -17,7 +17,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { copyOrShare, copyOrShareHint } from "@/lib/clipboard";
 import { todayYmdJst } from "@/lib/rotation/business-days";
 import { fairAssign } from "@/lib/rotation/fair-assign";
-import { formatNotebookCopy } from "@/lib/rotation/format-notebook";
+import {
+  formatNotebookCopy,
+  ROTATION_ASSIGNEE_INSTRUCTION,
+} from "@/lib/rotation/format-notebook";
 import {
   formatThemeRepeat,
   repeatedThemesAgainstHistory,
@@ -282,6 +285,9 @@ export function RotationWorkbench() {
       {days.length > 0 ? (
         <section className="flex flex-col gap-2">
           <Label htmlFor="notebook-preview">ノート用プレビュー</Label>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {ROTATION_ASSIGNEE_INSTRUCTION}
+          </p>
           <p className="text-xs text-muted-foreground">
             各行末尾の「N営業日」が前回当番日からの間隔。下のコピーでノートへ貼れる。コピーすると今回分が次の「前回」になる。
           </p>
